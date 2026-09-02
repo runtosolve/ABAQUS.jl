@@ -425,24 +425,24 @@ C
       IF (KOUTPUT .EQ. 1) THEN
           IF (KINC .GE. 1) THEN
               WRITE(FILENAME, fmt='(a, I0, a)') FILEPATH, JELEM, ".txt"
-              OPEN(300, FILE=FILENAME, STATUS='UNKNOWN', POSITION='APPEND')
+              OPEN(NEWUNIT=IUNIT, FILE=FILENAME, STATUS='UNKNOWN', POSITION='APPEND')
 C             * Radial spring/coupled two-spring model
               IF (KPNT .EQ. 1 .OR. KPNT .EQ. 2) THEN
-                  WRITE(300, 900) KINC, TIME(2), SPR_DISP, SPR_F, SPR_K, ENERGY(2), 
+                  WRITE(IUNIT, 900) KINC, TIME(2), SPR_DISP, SPR_F, SPR_K, ENERGY(2), 
      +SPR_SGN, SPR_COS_X, SPR_COS_Y, SPR_DISP_X, SPR_DISP_Y
 C             * Oriented spring pair model
               ELSE IF (KPNT .EQ. 4) THEN
-                  WRITE(300, 700) KINC, TIME(2), SPR_DISP_U, SPR_K_U, SPR_F_U, SPR_DISP_V,
+                  WRITE(IUNIT, 700) KINC, TIME(2), SPR_DISP_U, SPR_K_U, SPR_F_U, SPR_DISP_V,
      +SPR_K_V, SPR_F_V, SVARS(171), SVARS(172), SPR_DISP_X, SPR_DISP_Y
 C             * Modified radial spring
               ELSE IF (KPNT .EQ. 5) THEN
-                  WRITE(300, 950) KINC, TIME(2), SPR_DISP, SPR_F, SPR_K, ENERGY(2), 
+                  WRITE(IUNIT, 950) KINC, TIME(2), SPR_DISP, SPR_F, SPR_K, ENERGY(2), 
      +SPR_SGN, SPR_COS_X, SPR_COS_Y, SPR_DISP_X, SPR_DISP_Y, SVARS(180), SVARS(181), SVARS(182)                  
 C             * Uncoupled two-spring model
               ELSE 
-                  WRITE(300, 800) KINC, TIME(2), SPR_DISP_X, SPR_K_X, SPR_F_X, SPR_DISP_Y, SPR_K_Y, SPR_F_Y
+                  WRITE(IUNIT, 800) KINC, TIME(2), SPR_DISP_X, SPR_K_X, SPR_F_X, SPR_DISP_Y, SPR_K_Y, SPR_F_Y
               END IF
-              CLOSE(300)
+              CLOSE(IUNIT)
           END IF
       END IF
 C
